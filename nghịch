@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 2025 | Nguyễn Tiến Thành</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Lobster&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --maroon: #800000;
+            --dark-green: #053b06;
+            --snow-white: #faffff;
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(rgba(5, 59, 6, 0.8), rgba(128, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1482517967863-00e15c9b44be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--snow-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Hiệu ứng Tuyết rơi */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Header Calligraphy */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--gold);
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5), 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .count-item {
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .count-item span {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Lobster', cursive;
+        }
+
+        .count-item label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Greeting Card */
+        .card-wrapper {
+            perspective: 1000px;
+            margin-bottom: 50px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 300px;
+            height: 400px;
+            background: var(--snow-white);
+            border-radius: 15px;
+            color: var(--maroon);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.6s, box-shadow 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        .card h2 {
+            font-family: 'Lobster', cursive;
+            margin-bottom: 20px;
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Decorations */
+        .decorations {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .tree-svg {
+            position: absolute;
+            bottom: 20px;
+            left: 5%;
+            width: 150px;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+        }
+
+        .reindeer-svg {
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 120px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Music Controls */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--maroon);
+            color: white;
+            border: 2px solid var(--gold);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 1001;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .music-btn:hover {
+            background: var(--gold);
+            color: var(--maroon);
+        }
+
+        /* Gift Boxes */
+        .gifts-section {
+            display: flex;
+            gap: 30px;
+            margin-top: auto;
+            padding-bottom: 50px;
+        }
+
+        .gift-box {
+            width: 80px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        .gift-box:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .countdown-container { gap: 10px; padding: 10px; }
+            .count-item { min-width: 50px; }
+            .card { width: 260px; height: 350px; }
+            .tree-svg { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <header>
+        <h1>Merry Christmas 2025!</h1>
+        <p>Chúc bạn một mùa đông thật ấm áp bên người thân và bạn bè.</p>
+    </header>
+
+    <div class="countdown-container">
+        <div class="count-item"><span id="days">00</span><label>Ngày</label></div>
+        <div class="count-item"><span id="hours">00</span><label>Giờ</label></div>
+        <div class="count-item"><span id="minutes">00</span><label>Phút</label></div>
+        <div class="count-item"><span id="seconds">00</span><label>Giây</label></div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="card" id="greeting-card">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="var(--maroon)">
+                <path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/>
+            </svg>
+            <h2>Christmas Wish</h2>
+            <p class="wish-text" id="wish-display">Di chuột vào đây để nhận lời chúc!</p>
+        </div>
+    </div>
+
+    <div class="gifts-section">
+        <div class="gift-box" onclick="openGift(1)">
+            <svg viewBox="0 0 24 24" fill="#ff4d4d"><rect x="2" y="8" width="20" height="14" rx="2"/><path d="M12 21V8M2 13h20M7 8V6a2 2 0 0 1 2-2h1M17 8V6a2 2 0 0 0-2-2h-1" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        </div>
+        <div class="gift-box" onclick="openGift(2)">
+            <svg viewBox="0 0 24 24" fill="#ffd700"><rect x="2" y="8" width="20" height="14" rx="2"/><path d="M12 21V8M2 13h20M7 8V6a2 2 0 0 1 2-2h1M17 8V6a2 2 0 0 0-2-2h-1" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        </div>
+        <div class="gift-box" onclick="openGift(3)">
+            <svg viewBox="0 0 24 24" fill="#4CAF50"><rect x="2" y="8" width="20" height="14" rx="2"/><path d="M12 21V8M2 13h20M7 8V6a2 2 0 0 1 2-2h1M17 8V6a2 2 0 0 0-2-2h-1" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        </div>
+    </div>
+
+    <div class="decorations">
+        <svg class="tree-svg" viewBox="0 0 100 150">
+            <polygon points="50,10 15,120 85,120" fill="#053b06"/>
+            <rect x="45" y="120" width="10" height="20" fill="#3e2723"/>
+        </svg>
+        <svg class="reindeer-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="30" fill="#8d6e63"/>
+            <circle cx="40" cy="45" r="5" fill="#000"/>
+            <circle cx="60" cy="45" r="5" fill="#000"/>
+            <circle cx="50" cy="55" r="8" fill="#ff0000"/>
+            <path d="M30,30 Q20,10 10,20 M70,30 Q80,10 90,20" stroke="#5d4037" stroke-width="5" fill="none"/>
+        </svg>
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()" id="music-toggle" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">🎵 Bật Nhạc</button>
+
+<audio id="bg-music" loop>
+    <source src="nhac.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+</audio>
+
+    <script>
+        // 1. Hiệu ứng Tuyết rơi
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes = [];
+
+        function initSnow() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            snowflakes = Array.from({ length: 150 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 4 + 1,
+                speed: Math.random() * 2 + 0.5,
+                opacity: Math.random() * 0.5 + 0.3
+            }));
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'white';
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.globalAlpha = flake.opacity;
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fill();
+                flake.y += flake.speed;
+                if (flake.y > height) flake.y = -10;
+            });
+            requestAnimationFrame(drawSnow);
+        }
+
+        // 2. Countdown Timer
+        function updateCountdown() {
+    // Lấy ngày Giáng sinh của năm hiện tại (2026)
+    const currentYear = new Date().getFullYear(); 
+    const targetDate = new Date(`December 24, ${currentYear} 00:00:00`).getTime();
+    
+    // Lấy thời gian hiện tại từ máy tính của bạn
+    const now = new Date().getTime();
+    
+    // Tính khoảng cách
+    let diff = targetDate - now;
+
+    // Nếu đã qua Giáng sinh năm nay, nó sẽ tự động đếm đến Giáng sinh năm sau
+    if (diff < 0) {
+        const nextYear = currentYear + 1;
+        const nextTarget = new Date(`December 24, ${nextYear} 00:00:00`).getTime();
+        diff = nextTarget - now;
+    }
+
+    // Tính toán Ngày, Giờ, Phút, Giây
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+    // Hiển thị lên màn hình (thêm số 0 ở trước nếu số < 10)
+    document.getElementById('days').innerText = d.toString().padStart(2, '0');
+    document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+    document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
+    document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
+}
+
+// Chạy hàm ngay lập tức và sau đó mỗi giây chạy lại 1 lần
+updateCountdown();
+setInterval(updateCountdown, 1000);
+        
+
+        // 3. Greeting Wishes
+        const wishes = [
+            "Giáng sinh an lành và ấm áp bên gia đình!",
+            "Chúc bạn một mùa lễ hội tràn đầy tiếng cười và niềm vui.",
+            "Mong mọi điều may mắn nhất sẽ đến với bạn trong năm 2026!",
+            "Hạnh phúc, an nhiên và thành công rực rỡ nhé!",
+            "Merry Christmas! Chúc bạn nhận được thật nhiều quà!"
+        ];
+
+        const card = document.getElementById('greeting-card');
+        const wishDisplay = document.getElementById('wish-display');
+
+        card.addEventListener('mouseenter', () => {
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            wishDisplay.innerText = randomWish;
+        });
+
+        // 4. Music Logic
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        function toggleMusic() {
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    
+    if (music.paused) {
+        // Cố gắng phát nhạc
+        music.play().then(() => {
+            musicBtn.innerText = "🔇 Tắt Nhạc";
+            console.log("Nhạc đang phát...");
+        }).catch(error => {
+            // Nếu có lỗi (do trình duyệt chặn hoặc link hỏng)
+            console.error("Lỗi phát nhạc:", error);
+            alert("Trình duyệt đang chặn nhạc hoặc link gặp sự cố. Bạn hãy thử nhấn nút Bật Nhạc lại lần nữa nhé!");
+        });
+    } else {
+        music.pause();
+        musicBtn.innerText = "🎵 Bật Nhạc";
+    }
+
+        }
+
+        // 5. Secret Gifts
+        function openGift(id) {
+            const messages = [
+                "✨ Bạn nhận được một lời chúc: May mắn suốt cả năm!",
+                "🎆 Pháo hoa nổ tung! Chúc bạn luôn rạng rỡ!",
+                "🎁 Hộp quà bí mật: Một năm 2026 đầy bứt phá nhé!"
+            ];
+            alert(messages[id-1]);
+        }
+
+        window.addEventListener('resize', initSnow);
+        initSnow();
+        drawSnow();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
